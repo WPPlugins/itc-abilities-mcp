@@ -1,0 +1,122 @@
+=== ITC Abilities MCP ===
+Contributors: aytac
+Tags: mcp, ai assistant, abilities api, permissions, multisite
+Requires at least: 6.9
+Tested up to: 7.2
+Requires PHP: 8.2
+Stable tag: 1.0.4
+License: GPLv3 or later
+License URI: https://www.gnu.org/licenses/gpl-3.0.html
+
+Connect AI assistants to WordPress via MCP. Let your team create drafts while you control who can edit live content or publish.
+
+== Description ==
+
+Give an assistant a brief and come back to a draft in WordPress. Your team can review it in the block editor before anyone publishes it.
+
+ITC Abilities MCP connects compatible AI assistants to WordPress through the Model Context Protocol (MCP). Each person signs in with their own WordPress account. Administrators choose which actions to allow by role or by person. WordPress still checks that person's permissions on every request.
+
+**Try a draft-only workflow**
+
+1. Allow an Editor to create and edit draft posts. Leave editing published posts and publishing turned off.
+2. Connect an assistant and ask it to create a draft called “Our next workshop”.
+3. Open Posts → All Posts → Drafts in WordPress. Check the draft and decide what goes live.
+
+[Try the permission example and watch the Codex walkthrough](https://itouchcode.com/ai-assistants/).
+
+**What you control**
+
+* Choose separate actions for posts and pages. Preview edits and publishing changes before applying them.
+* Review connections, revoke a session or block a person's access on one site.
+* Check the activity log to see which account used an action and whether it succeeded.
+* On Multisite, share role templates for each site to review and adopt.
+
+Connections start switched off. The connector limits access to reviewed editorial actions. It gives assistants no tools for installing plugins, managing users or changing site settings.
+
+== Installation ==
+
+1. Install and activate [MCP Adapter](https://wordpress.org/plugins/mcp-adapter/) 0.7.3 or 0.7.2. Use HTTPS, enable pretty permalinks and allow WordPress Application Passwords.
+2. Activate ITC Abilities MCP. In ITC MCP → Overview, enable assistant connections.
+3. In ITC MCP → Roles, choose a role and select the individual actions to allow.
+4. Copy the MCP URL from Overview into your assistant. Sign in through WordPress and check the requested access.
+5. Ask your assistant which site it is connected to and which actions it can use.
+
+[Setup instructions for different clients](https://itouchcode.com/docs/ai-assistants/clients/)
+
+== Screenshots ==
+
+1. Give an Editor access to drafts while keeping changes to published posts and publication switched off.
+2. Enable connections, copy the site's MCP URL and choose setup instructions for your assistant.
+
+== Frequently Asked Questions ==
+
+= Can an assistant publish a post if I only allow drafts? =
+
+No. Publishing is a separate permission. Even if the person can publish in WordPress, the assistant also needs permission to publish through this connection.
+
+= Which clients can I use? =
+
+Overview includes setup instructions for Claude, Codex and other compatible MCP clients. Support for remote MCP and browser sign-in varies by client and subscription.
+
+= Does it work with other plugins? =
+
+Only reviewed actions are available. With a supported Media Workspace version, you can grant missing-alt-text lookup, single-image alt-text editing or access to the duplicate report. The duplicate report also requires the WordPress manage_options capability. ITC Forms 0.16.x uses a separate MCP endpoint.
+
+= Do I need a model API key? =
+
+The connector uses your MCP client's existing account or local model. Client subscription terms and remote MCP support vary. See Other assistants and local models in Overview for client-specific setup.
+
+= What does the activity log store? =
+
+When enabled, it records the account, client, action, time and outcome. Editorial saves may also record the post and revision IDs. The default retention is 90 days with a cap of 1,000 events per site. Administrators can adjust retention, disable logging or clear the log.
+
+= What happens when someone leaves a client site? =
+
+Remove their membership or block their MCP access on that site. On a subdirectory Multisite network, removing membership ends that site's sessions. The person's memberships and connections on other sites remain available.
+
+== External services ==
+
+When a person starts connecting, WordPress may fetch that client's public OAuth metadata over HTTPS to validate its identity and allowed redirects. The publisher receives a request from the WordPress server. The document fetch carries no WordPress password or editorial content. Metadata for the plugin's site-hosted client profiles is served by the site itself.
+
+Supported external metadata publishers include Anthropic (claude.ai), OpenAI (chatgpt.com), Microsoft (vscode.dev), Cursor (cursor.com) and Google (antigravity.google). Connecting authorizes the chosen client to request the abilities assigned to that person. Content returned by an allowed ability goes to that client. Its handling depends on the client and the account settings.
+
+* Anthropic: [terms](https://www.anthropic.com/legal/consumer-terms) and [privacy](https://www.anthropic.com/legal/privacy).
+* OpenAI: [terms](https://openai.com/policies/terms-of-use/) and [privacy](https://openai.com/policies/privacy-policy/).
+* Microsoft: [terms](https://www.microsoft.com/servicesagreement) and [privacy](https://privacy.microsoft.com/privacystatement).
+* Cursor: [terms](https://cursor.com/terms-of-service) and [privacy](https://cursor.com/privacy).
+* Google: [terms](https://policies.google.com/terms) and [privacy](https://policies.google.com/privacy).
+
+== Changelog ==
+
+= 1.0.4 =
+* Enable connections with MCP Adapter 0.7.3 while retaining support for 0.7.2.
+
+= 1.0.3 =
+* Support the reviewed Media Workspace 0.3.46 duplicate report, including usage index status. Existing permissions still apply.
+
+= 1.0.2 =
+* Use a distinct itcabmc prefix for settings, metadata, actions, filters, admin screens and content abilities.
+* Recognize reviewed Media Workspace 0.3.45 operations.
+
+= 1.0.1 =
+* Restrict assistant connections to reviewed editorial operations. Custom post type actions and unreviewed third-party actions are no longer available. Reselect any supported provider actions after upgrading. Existing post and page grants remain available.
+* Prepare the OAuth dependency during packaging and exclude development scripts from the installed plugin.
+
+= 1.0.0 =
+* Adds separate role choices for creating drafts, editing drafts, editing published content and publishing for each public custom post type.
+* Links successful editorial saves to their WordPress item and matching revision when available.
+* Supports site-specific connections, membership removal and role templates on Multisite.
+
+== Upgrade Notice ==
+
+= 1.0.4 =
+Supports MCP Adapter 0.7.3 and 0.7.2. When upgrading from 1.0.1 or earlier, review permissions and reconnect assistants.
+
+= 1.0.3 =
+Upgrading from 1.0.1 or earlier starts with connections off. Reconfigure grants and reconnect assistants. Settings from 1.0.2 are retained.
+
+= 1.0.2 =
+Earlier GitHub settings do not carry over. Review permissions, enable the connector and reconnect assistants.
+
+= 1.0.1 =
+Post and page grants carry over. Custom post type actions are removed. Review role, user and connection grants to restore supported provider actions.
